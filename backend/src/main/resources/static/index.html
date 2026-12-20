@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#bed9fb" />
+    <meta name="description" content="Catat tugas dan rayakan langkah kecil bersama Si Kucing Awan." />
+    <title>To-do List &lt;3</title>
+    <link rel="icon" href="aset/ikon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="gaya.css" />
+    <script src="api.js" defer></script>
+    <script src="suara.js" defer></script>
+    <script src="aplikasi.js" defer></script>
+  </head>
+  <body>
+    <!-- Ikon dan gambar piksel orisinal, dipakai ulang dengan elemen use. -->
+    <svg
+      class="definisi-svg"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      width="0"
+      height="0"
+      shape-rendering="crispEdges"
+    >
+      <defs>
+        <symbol id="i-hati" viewBox="0 0 16 16">
+          <path fill="currentColor" d="M2 2h4v2h4V2h4v2h2v5h-2v2h-2v2h-2v2H6v-2H4v-2H2V9H0V4h2z" />
+          <path fill="#fff8ed" opacity=".65" d="M2 4h3v2H4v2H2z" />
+        </symbol>
+        <symbol id="i-bintang" viewBox="0 0 16 16">
+          <path fill="currentColor" d="M7 0h2v4h2v2h5v4h-5v2H9v4H7v-4H5v-2H0V6h5V4h2z" />
+        </symbol>
+        <symbol id="i-suara" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            d="M1 5h4V3h2V1h2v14H7v-2H5v-2H1zm10 0h2v2h1v2h-1v2h-2V9h1V7h-1zm3-3h2v2h-2zm0 10h2v2h-2z"
+          />
+        </symbol>
+        <symbol id="i-bisu" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            d="M1 5h4V3h2V1h2v14H7v-2H5v-2H1zm9 0h2v2h2V5h2v2h-2v2h2v2h-2V9h-2v2h-2V9h2V7h-2z"
+          />
+        </symbol>
+        <symbol id="i-pensil" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M11 1h3v2h2v3h-2v2h-2v2h-2v2H8v2H6v1H1v-5h1V8h2V6h2V4h2V2h3zm0 2v2h2v1h1V4h-2V3zm-2 2v2H7v2H5v2H3v2h2v-2h2V9h2V7h2V6h-1V5z"
+          />
+        </symbol>
+        <symbol id="i-foto" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M5 2h6v2h4v10H1V4h4zm-2 4v6h10V6H9V4H7v2zm3 1h4v1h1v2h-1v1H6v-1H5V8h1zm1 1v2h2V8z"
+          />
+        </symbol>
+        <symbol id="i-awan" viewBox="0 0 20 16">
+          <path fill="currentColor" d="M6 2h8v2h2v4h2v2h2v4h-2v2H2v-2H0v-4h2V8h2V4h2z" />
+          <path fill="#fff9ef" d="M6 4h8v2h2v4h2v4H2v-4h2V8h2z" />
+          <path fill="#f4a7b0" d="M3 11h3v2H3zm11 0h3v2h-3z" />
+          <path fill="currentColor" d="M6 8h2v2H6zm6 0h2v2h-2zm-3 3h2v1H9z" />
+        </symbol>
+        <symbol id="i-kecilkan" viewBox="0 0 16 16"><path fill="currentColor" d="M3 10h10v2H3z" /></symbol>
+        <symbol id="i-besarkan" viewBox="0 0 16 16">
+          <path fill="currentColor" fill-rule="evenodd" d="M2 3h12v10H2zm2 3v5h8V6z" />
+        </symbol>
+        <symbol id="i-silang" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            d="M2 2h2v2h2v2h4V4h2V2h2v2h-2v2h-2v4h2v2h2v2h-2v-2h-2v-2H6v2H4v2H2v-2h2v-2h2V6H4V4H2z"
+          />
+        </symbol>
+        <symbol id="i-orang" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M5 1h6v2h2v5h-2v2H5V8H3V3h2zm0 2v5h6V3zM4 10h8v2h2v3H2v-3h2zm0 2v1h8v-1z"
+          />
+        </symbol>
+        <symbol id="i-kunci" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M5 1h6v2h2v4h2v8H1V7h2V3h2zm0 2v4h6V3zM3 9v4h10V9zm4 1h2v2H7z"
+          />
+        </symbol>
+        <symbol id="i-mata" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M4 3h8v2h2v2h2v2h-2v2h-2v2H4v-2H2V9H0V7h2V5h2zm0 4H2v2h2v2h8V9h2V7h-2V5H4zm2-1h4v4H6z"
+          />
+        </symbol>
+        <symbol id="i-mata-tutup" viewBox="0 0 16 16">
+          <path fill="currentColor" d="M1 4h2v2h2v2h6V6h2V4h2v3h-2v3h-2v2H9v-2H7v2H5v-2H3V7H1z" />
+        </symbol>
+        <symbol id="i-panah" viewBox="0 0 16 16">
+          <path fill="currentColor" d="M8 2h2v2h2v2h2v4h-2v2h-2v2H8v-2h2v-2h2V9H1V7h11V6h-2V4H8z" />
+        </symbol>
+        <symbol id="i-daftar" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M5 1h6v2h4v13H1V3h4zm0 4H3v9h10V5h-2v2H5zm2-2v2h2V3zm-2 6h6v1H5zm0 3h6v1H5z"
+          />
+        </symbol>
+        <symbol id="i-grafik" viewBox="0 0 16 16">
+          <path fill="currentColor" d="M0 14h16v2H0zm1-6h4v5H1zm5-4h4v9H6zm5-4h4v13h-4z" />
+        </symbol>
+        <symbol id="i-keluar" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            d="M1 1h8v4H7V3H3v10h4v-2h2v4H1zm10 3h2v2h2v4h-2v2h-2v-2h1V9H5V7h7V6h-1z"
+          />
+        </symbol>
+        <symbol id="i-tambah" viewBox="0 0 16 16">
+          <path fill="currentColor" d="M7 2h2v5h5v2H9v5H7V9H2V7h5z" />
+        </symbol>
+        <symbol id="i-cari" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M3 1h6v2h2v6H9v2H3V9H1V3h2zm0 2v6h6V3zm8 7h2v2h2v3h-3v-2h-2v-2h1z"
+          />
+        </symbol>
+        <symbol id="i-hapus" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M5 1h6v2h4v2h-2v10H3V5H1V3h4zm0 4v8h6V5zm1 2h1v4H6zm3 0h1v4H9z"
+          />
+        </symbol>
+        <symbol id="i-centang" viewBox="0 0 16 16">
+          <path fill="currentColor" d="M12 2h3v3h-2v2h-2v2H9v2H7v3H4v-3H2V9H0V6h3v2h2v2h1V8h2V6h2V4h2z" />
+        </symbol>
+        <symbol id="i-kalender" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M3 0h2v2h6V0h2v2h2v13H1V2h2zM3 6v7h10V6zm2 2h2v2H5zm4 0h2v2H9z"
+          />
+        </symbol>
+        <symbol id="i-bawah" viewBox="0 0 16 16">
+          <path fill="currentColor" d="M2 5h2v2h2v2h4V7h2V5h2v2h-2v2h-2v2H6V9H4V7H2z" />
+        </symbol>
+        <symbol id="i-simpan" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M1 1h11v2h3v12H1zm2 2v10h2V8h6v5h2V5h-3V3H9v3H5V3zm4 7v3h2v-3z"
+          />
+        </symbol>
+        <symbol id="i-seru" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M3 1h10v2h2v10h-2v2H3v-2H1V3h2zm0 2v10h10V3zm4 1h2v5H7zm0 6h2v2H7z"
+          />
+        </symbol>
+        <symbol id="i-kotak" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M4 1h8v2h2v12H2V3h2zm0 4v8h8V5h-2v3H6V5zm2-2v2h4V3z"
+          />
+        </symbol>
+        <symbol id="i-waktu" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M3 1h10v2h2v10h-2v2H3v-2H1V3h2zm0 2v10h10V3zm4 1h2v4h3v2H7z"
+          />
+        </symbol>
+        <symbol id="i-piala" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M4 0h8v2h4v6h-2v2h-3v2H9v2h4v2H3v-2h4v-2H5v-2H2V8H0V2h4zM2 4v4h2V4zm10 0v4h2V4z"
+          />
+        </symbol>
+        <symbol id="i-kucing-mini" viewBox="0 0 18 16">
+          <path fill="currentColor" d="M2 0h2v2h2v2h6V2h2V0h2v6h2v7h-2v2H2v-2H0V6h2z" />
+          <path fill="var(--bulu-avatar, #fff6e8)" d="M4 4h2v2h6V4h2v4h2v5H2V8h2z" />
+          <path fill="var(--pipi-avatar, #efa8b0)" d="M4 5h2v2H4zm8 0h2v2h-2zM3 10h3v2H3zm9 0h3v2h-3z" />
+          <path fill="currentColor" d="M5 8h2v2H5zm6 0h2v2h-2zm-3 3h2v1H8z" />
+        </symbol>
+        <symbol id="awan-langit" viewBox="0 0 132 50">
+          <path
+            class="warna-awan-bawah"
+            d="M4 31h9v-8h17v-9h12V6h31v4h12v8h16v6h17v7h10v5h4v7h-10v4H13v-3H4v-5H0v-5h4z"
+          />
+          <path
+            class="warna-awan-tengah"
+            d="M4 29h9v-8h17v-8h12V4h31v4h12v8h16v5h17v8h10v5h4v5h-12v4H14v-3H4v-5H0v-3h4z"
+          />
+          <path
+            class="warna-awan-atas"
+            d="M4 29h10v-8h16v-8h12V4h31v4h12v8h16v6h17v8h10v5h-17v4H25v-3H8v-3H4z"
+          />
+          <path class="warna-awan-kilap" d="M44 8h22v4H49v5H37v-4h7zM20 25h13v3H20zm68-4h10v4H88z" />
+        </symbol>
+        <clipPath id="batas-bulu">
+          <path
+            d="M12 30h4v-5h3v-3h2v-5h1v-5h1V9h1v2h3v3h4v2h9v-2h3v-3h3V8h1v2h2v4h1v5h1v4h6v2h4v3h3v3h3v6h-1v1h-2v3h-4v1h-6v3h-8v-1h-8v2h-9v-2h-6v-1h-7v-2h-4v-2h-2v-3H9v-3h2v-2h1z"
+          />
+        </clipPath>
+        <symbol id="kucing-awan" viewBox="0 0 76 54">
+          <path
+            fill="#563747"
+            d="M11 29v-1h3v-4h4v-3h1v-5h1v-5h2V7h3v2h3v3h4v2h7v-2h3V9h3V6h3v2h2v4h2v6h1v3h5v2h4v3h4v4h3v5h-1v4h-3v3h-4v2h-6v3H45v-1h-6v2H28v-2h-6v-1h-7v-2h-4v-2H8v-4H7v-5h2v-3z"
+          />
+          <g clip-path="url(#batas-bulu)">
+            <path fill="#fff8eb" d="M7 6h62v43H7z" />
+            <path fill="#fffdf6" d="M10 22h9v-5h11v-2h11v-3h10v10h-5v-3H25v2H15v6h-5zM54 24h6v3h-6z" />
+            <path fill="#ffecdc" d="M8 30h5v3h4v4h10v3h6v1h10v-1h9v-2h7v-3h5v-5h4v17H8z" />
+            <path fill="#f9d9df" d="M8 34h5v4h4v3h11v2h7v1h8v-1h9v-2h8v-2h3v-3h5v12H8z" />
+            <path fill="#f2c4d4" d="M10 38h6v4h8v2h7v2h9v-2h10v1h5v-2h7v-2h5v4l-3 3H9z" />
+          </g>
+          <path fill="#ea9aa8" d="M23 14h2v2h3v3h-5zm23 0h2v6h-5v-3h3z" />
+          <path fill="#f7b9bf" d="M24 16h2v3h-2zm21 1h2v3h-2z" />
+          <path fill="#f3aeb8" d="M19 32h6v1h2v2h-2v1h-6v-1h-1v-2h1zm31 0h6v1h2v2h-2v1h-6v-1h-1v-2h1z" />
+          <path fill="#ffdad8" d="M20 32h4v1h-4zm31 0h4v1h-4z" />
+          <path fill="#a36d83" d="M26 40h2v2h3v1h-4v-1h-1zm24 1h3v-2h2v2h-2v1h-3z" />
+        </symbol>
+        <symbol id="wajah-biasa" viewBox="0 0 76 54">
+          <path
+            fill="#563747"
+            d="M27 25h3v1h1v5h-1v1h-3v-1h-1v-5h1zm19 0h3v1h1v5h-1v1h-3v-1h-1v-5h1zM36 31h4v2h-1v1h-1v1h-3v-1h-1v-1h2v1h1v-1h-1zm3 3h2v-1h1v1h-1v1h-2z"
+          />
+          <path fill="#fff8ed" d="M27 26h1v2h-1zm19 0h1v2h-1z" />
+        </symbol>
+        <symbol id="wajah-ngantuk" viewBox="0 0 76 54">
+          <path
+            fill="#563747"
+            d="M25 28h2v2h4v-1h2v2h-2v1h-4v-1h-2zm18 1h2v1h4v-2h2v3h-2v1h-4v-1h-2zM37 33h3v1h1v3h-1v1h-3v-1h-1v-3h1z"
+          />
+          <path fill="#ec99ab" d="M37 36h3v1h-3z" />
+        </symbol>
+        <symbol id="wajah-senang" viewBox="0 0 76 54">
+          <path
+            fill="#563747"
+            d="M26 29h2v-2h4v2h2v3h-2v-2h-4v2h-2zm17 0h2v-2h4v2h2v3h-2v-2h-4v2h-2zm-9 4h9v3h-1v2h-2v1h-3v-1h-2v-2h-1z"
+          />
+          <path fill="#f1a2b3" d="M36 36h5v2h-4v-1h-1z" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- Latar dekoratif tidak masuk urutan fokus atau pembacaan layar. -->
+    <div class="langit" aria-hidden="true">
+      <svg class="awan-terbang awan-1" viewBox="0 0 132 50"><use href="#awan-langit" /></svg>
+      <svg class="awan-terbang awan-2" viewBox="0 0 132 50"><use href="#awan-langit" /></svg>
+      <svg class="awan-terbang awan-3" viewBox="0 0 132 50"><use href="#awan-langit" /></svg>
+      <svg class="awan-terbang awan-4" viewBox="0 0 132 50"><use href="#awan-langit" /></svg>
+      <svg class="awan-terbang awan-5" viewBox="0 0 132 50"><use href="#awan-langit" /></svg>
+      <svg class="bintang-langit bintang-1" viewBox="0 0 16 16"><use href="#i-bintang" /></svg>
+      <svg class="bintang-langit bintang-2" viewBox="0 0 16 16"><use href="#i-bintang" /></svg>
+      <svg class="bintang-langit bintang-3" viewBox="0 0 16 16"><use href="#i-bintang" /></svg>
+      <svg class="bintang-langit bintang-4" viewBox="0 0 16 16"><use href="#i-bintang" /></svg>
+      <svg class="bintang-langit bintang-5" viewBox="0 0 16 16"><use href="#i-bintang" /></svg>
+      <svg class="bintang-langit bintang-6" viewBox="0 0 16 16"><use href="#i-bintang" /></svg>
+      <svg class="bintang-langit bintang-7" viewBox="0 0 16 16"><use href="#i-bintang" /></svg>
+      <svg class="lantai-awan" viewBox="0 0 1440 190" preserveAspectRatio="none" shape-rendering="crispEdges">
+        <path
+          class="lantai-jauh"
+          d="M0 67h35V55h39V43h62v12h45v14h43v16h53V73h42V59h49v11h50v19h54v12h53V86h57V72h74v13h42v14h41v-13h45V71h74v13h49v13h48V84h43V69h42V54h70v12h47v14h48V67h43V54h64v11h40V49h38V34h61v13h42v9h19v134H0z"
+        />
+        <path
+          class="lantai-tengah"
+          d="M0 91h32V75h48V60h72v11h36v14h43v16h41v15h58v-12h50V89h63v11h40v14h52v13h50v-15h60v-12h92v15h43v14h53v-16h61V99h69v14h50v13h51v-10h49v-14h51V84h63v14h34v13h50V94h39V76h46V65h66v14h47v14h16v97H0z"
+        />
+        <path
+          class="lantai-depan"
+          d="M0 134h31v-16h48v-13h78v12h44v15h41v13h79v-15h37v-13h71v11h45v13h52v13h63v-13h49v-13h91v12h49v12h58v-14h56v-12h74v13h52v13h62v-12h45v-13h47v-14h71v10h42v10h49v-17h43v-14h75v13h41v17h35v58H0z"
+        />
+        <path
+          class="lantai-kilap"
+          d="M80 108h67v4H91v6H67v-4h13zm299 12h38v4h-35v4h-16v-4h13zm258 12h62v4h-54v5h-20v-4h12zm506-14h45v4h-38v5h-22v-4h15zm184-12h47v4h-38v6h-20v-4h11z"
+        />
+      </svg>
+    </div>
+
+    <div class="desktop">
+      <header class="bilah-desktop">
+        <div class="merek">
+          <span class="ikon-merek" aria-hidden="true"
+            ><svg viewBox="0 0 20 16"><use href="#i-awan" /></svg
+          ></span>
+          <div>
+            <p class="nama-merek">Ruang Awan</p>
+            <p class="sub-merek">Meja kerja pribadi</p>
+          </div>
+        </div>
+        <span class="status-desktop"
+          ><svg class="ikon" aria-hidden="true"><use href="#i-bintang" /></svg> Mode santai</span
+        >
+      </header>
+
+      <main class="meja-kerja" id="meja-kerja">
+        <section id="jendela" class="jendela" aria-labelledby="judul-jendela">
+          <header class="bilah-jendela">
+            <h1 id="judul-jendela">
+              <svg class="ikon hati-judul" aria-hidden="true"><use href="#i-hati" /></svg> To-do List &lt;3
+            </h1>
+            <div class="kontrol-jendela">
+              <button
+                type="button"
+                class="tombol-jendela tombol-suara"
+                id="alih-suara"
+                aria-label="Suara aplikasi"
+                aria-pressed="true"
+                title="Bisukan suara"
+              >
+                <svg class="ikon" aria-hidden="true"><use href="#i-suara" /></svg>
+              </button>
+              <button
+                type="button"
+                class="tombol-jendela"
+                id="kecilkan"
+                aria-label="Kecilkan jendela"
+                aria-controls="isi-jendela"
+                aria-expanded="true"
+                title="Kecilkan jendela"
+              >
+                <svg class="ikon" aria-hidden="true"><use href="#i-kecilkan" /></svg>
+              </button>
+              <button
+                type="button"
+                class="tombol-jendela"
+                id="tutup"
+                aria-label="Tutup jendela"
+                title="Tutup jendela"
+              >
+                <svg class="ikon" aria-hidden="true"><use href="#i-silang" /></svg>
+              </button>
+            </div>
+          </header>
+          <div id="isi-jendela">
+            <div id="layar-akun" class="layar-akun">
+              <aside class="sisi-ilustrasi">
+                <span class="label-maskot"
+                  ><svg class="ikon" aria-hidden="true"><use href="#i-bintang" /></svg> Si Kucing Awan</span
+                >
+                <div class="panggung panggung-akun" id="maskot-akun" data-ekspresi="biasa">
+                  <svg class="bintang-panggung kilau-a" viewBox="0 0 16 16" aria-hidden="true">
+                    <use href="#i-bintang" />
+                  </svg>
+                  <svg class="bintang-panggung kilau-b" viewBox="0 0 16 16" aria-hidden="true">
+                    <use href="#i-bintang" />
+                  </svg>
+                  <svg class="bintang-panggung kilau-c" viewBox="0 0 16 16" aria-hidden="true">
+                    <use href="#i-bintang" />
+                  </svg>
+                  <svg class="awan-panggung" viewBox="0 0 132 50" aria-hidden="true">
+                    <use href="#awan-langit" />
+                  </svg>
+                  <template class="tempat-maskot"></template>
+                  <p class="balon-kata" id="pesan-maskot-akun">Halo! Siap bikin<br />hari lebih rapi?</p>
+                </div>
+                <div class="salin-ilustrasi">
+                  <p class="slogan">
+                    Satu tugas,<br />
+                    satu langkah!
+                  </p>
+                  <p>Teman kecil untuk hari-hari sibukmu.</p>
+                </div>
+              </aside>
+
+              <div class="sisi-formulir">
+                <header class="sapa-akun">
+                  <h2 id="sapa-akun">Selamat datang!</h2>
+                  <p id="pengantar-akun">Masuk untuk membuka daftar tugasmu.</p>
+                  <p id="bantuan-pratinjau" hidden>
+                    <a class="tombol-tautan" href="/" target="_blank" rel="noopener">Buka aplikasi di tab baru</a>
+                    jika cookie sesi diblokir.
+                  </p>
+                </header>
+                <div class="opsi-demo" id="opsi-demo" hidden>
+                  <div>
+                    <p class="judul-demo">Coba tanpa akun</p>
+                    <p class="info-demo" id="info-demo">Perubahan di demo tidak disimpan.</p>
+                  </div>
+                  <button class="tombol-piksel tombol-coba" type="button" id="coba-demo">
+                    Coba aplikasi <svg class="ikon" aria-hidden="true"><use href="#i-panah" /></svg>
+                  </button>
+                </div>
+                <div id="alur-akun">
+                  <div class="tab-akun" role="tablist" aria-label="Pilihan akun">
+                    <button
+                      id="tab-masuk"
+                      class="tab"
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      aria-controls="panel-masuk"
+                      data-tab-akun="masuk"
+                    >
+                      Masuk
+                    </button>
+                    <button
+                      id="tab-daftar"
+                      class="tab"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="panel-daftar"
+                      data-tab-akun="daftar"
+                      tabindex="-1"
+                    >
+                      Daftar
+                    </button>
+                  </div>
+
+                  <section id="panel-masuk" class="panel-akun" role="tabpanel" aria-labelledby="tab-masuk">
+                    <form method="post" id="form-masuk" class="form-akun" novalidate>
+                      <div class="isian">
+                        <label for="masuk-identitas">Email atau nama pengguna</label>
+                        <div class="input-berikon">
+                          <svg class="ikon ikon-input" aria-hidden="true"><use href="#i-orang" /></svg
+                          ><input
+                            id="masuk-identitas"
+                            name="identitas"
+                            type="text"
+                            placeholder="Email atau nama pengguna"
+                            autocomplete="username"
+                            spellcheck="false"
+                            autocapitalize="none"
+                            maxlength="64"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div class="isian">
+                        <label for="masuk-sandi">Kata sandi</label>
+                        <div class="input-berikon input-sandi">
+                          <svg class="ikon ikon-input" aria-hidden="true"><use href="#i-kunci" /></svg
+                          ><input
+                            id="masuk-sandi"
+                            name="sandi"
+                            type="password"
+                            placeholder="Tulis kata sandi"
+                            autocomplete="current-password"
+                            maxlength="128"
+                            required
+                          /><button
+                            class="tombol-mata"
+                            type="button"
+                            aria-label="Tampilkan kata sandi"
+                            aria-controls="masuk-sandi"
+                            title="Tampilkan kata sandi"
+                          >
+                            <svg class="ikon" aria-hidden="true"><use href="#i-mata" /></svg>
+                          </button>
+                        </div>
+                      </div>
+                      <p class="pesan-gagal" id="galat-masuk" role="alert" hidden></p>
+                      <button class="tombol-piksel tombol-utama tombol-akun" type="submit">
+                        <span>Masuk</span><svg class="ikon" aria-hidden="true"><use href="#i-panah" /></svg>
+                      </button>
+                    </form>
+                    <p class="pindah-akun">
+                      Belum punya akun?
+                      <button class="tombol-tautan" type="button" data-buka-akun="daftar">
+                        Daftar di sini
+                      </button>
+                    </p>
+                  </section>
+
+                  <section
+                    id="panel-daftar"
+                    class="panel-akun"
+                    role="tabpanel"
+                    aria-labelledby="tab-daftar"
+                    hidden
+                  >
+                    <form method="post" id="form-daftar" class="form-akun" novalidate>
+                      <div class="isian">
+                        <label for="daftar-identitas">Email atau nama pengguna</label>
+                        <div class="input-berikon">
+                          <svg class="ikon ikon-input" aria-hidden="true"><use href="#i-orang" /></svg
+                          ><input
+                            id="daftar-identitas"
+                            name="identitas"
+                            type="text"
+                            placeholder="Pilih email atau nama pengguna"
+                            autocomplete="username"
+                            spellcheck="false"
+                            autocapitalize="none"
+                            maxlength="64"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div class="isian">
+                        <label for="daftar-sandi"
+                          >Kata sandi <span class="label-catatan">(min. 6 karakter)</span></label
+                        >
+                        <div class="input-berikon input-sandi">
+                          <svg class="ikon ikon-input" aria-hidden="true"><use href="#i-kunci" /></svg
+                          ><input
+                            id="daftar-sandi"
+                            name="sandi"
+                            type="password"
+                            placeholder="Tulis kata sandi"
+                            autocomplete="new-password"
+                            minlength="6"
+                            maxlength="128"
+                            required
+                          /><button
+                            class="tombol-mata"
+                            type="button"
+                            aria-label="Tampilkan kata sandi"
+                            aria-controls="daftar-sandi"
+                            title="Tampilkan kata sandi"
+                          >
+                            <svg class="ikon" aria-hidden="true"><use href="#i-mata" /></svg>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="isian">
+                        <label for="daftar-ulangi">Ulangi kata sandi</label>
+                        <div class="input-berikon input-sandi">
+                          <svg class="ikon ikon-input" aria-hidden="true"><use href="#i-kunci" /></svg
+                          ><input
+                            id="daftar-ulangi"
+                            name="ulangi"
+                            type="password"
+                            placeholder="Tulis ulang kata sandi"
+                            autocomplete="new-password"
+                            maxlength="128"
+                            required
+                          /><button
+                            class="tombol-mata"
+                            type="button"
+                            aria-label="Tampilkan konfirmasi kata sandi"
+                            aria-controls="daftar-ulangi"
+                            title="Tampilkan konfirmasi kata sandi"
+                          >
+                            <svg class="ikon" aria-hidden="true"><use href="#i-mata" /></svg>
+                          </button>
+                        </div>
+                      </div>
+                      <p class="pesan-gagal" id="galat-daftar" role="alert" hidden></p>
+                      <button class="tombol-piksel tombol-utama tombol-akun" type="submit">
+                        <span>Buat akun</span
+                        ><svg class="ikon" aria-hidden="true"><use href="#i-panah" /></svg>
+                      </button>
+                    </form>
+                    <p class="pindah-akun">
+                      Sudah punya akun?
+                      <button class="tombol-tautan" type="button" data-buka-akun="masuk">
+                        Masuk di sini
+                      </button>
+                    </p>
+                  </section>
+                </div>
+              </div>
+            </div>
+
+            <div id="layar-aplikasi" hidden>
+              <div class="bilah-aplikasi">
+                <nav class="tab-aplikasi" role="tablist" aria-label="Bagian aplikasi">
+                  <button
+                    class="tab"
+                    type="button"
+                    role="tab"
+                    id="tab-tugas"
+                    aria-selected="true"
+                    aria-controls="panel-tugas"
+                    data-tab-aplikasi="tugas"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-daftar" /></svg> Tugas
+                  </button>
+                  <button
+                    class="tab"
+                    type="button"
+                    role="tab"
+                    id="tab-dasbor"
+                    aria-selected="false"
+                    aria-controls="panel-dasbor"
+                    data-tab-aplikasi="dasbor"
+                    tabindex="-1"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-grafik" /></svg> Dasbor
+                  </button>
+                  <button
+                    class="tab"
+                    type="button"
+                    role="tab"
+                    id="tab-profil"
+                    aria-selected="false"
+                    aria-controls="panel-profil"
+                    data-tab-aplikasi="profil"
+                    tabindex="-1"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-orang" /></svg> Profil
+                  </button>
+                </nav>
+                <div class="kontrol-akun">
+                  <span class="nama-sesi" id="nama-sesi"></span>
+                  <button class="tombol-piksel tombol-keluar" id="keluar" type="button">
+                    <svg class="ikon" aria-hidden="true"><use href="#i-keluar" /></svg> Keluar
+                  </button>
+                </div>
+              </div>
+
+              <section
+                id="panel-tugas"
+                class="panel-tugas"
+                role="tabpanel"
+                aria-labelledby="tab-tugas"
+                tabindex="0"
+              >
+                <aside class="sisi-tugas">
+                  <span class="label-maskot"
+                    ><svg class="ikon" aria-hidden="true"><use href="#i-bintang" /></svg> Si Kucing Awan</span
+                  >
+                  <div class="panggung panggung-tugas" id="maskot-tugas" data-ekspresi="ngantuk">
+                    <svg class="bintang-panggung kilau-a" viewBox="0 0 16 16" aria-hidden="true">
+                      <use href="#i-bintang" />
+                    </svg>
+                    <svg class="bintang-panggung kilau-b" viewBox="0 0 16 16" aria-hidden="true">
+                      <use href="#i-bintang" />
+                    </svg>
+                    <template class="tempat-maskot"></template>
+                    <p class="balon-kata" id="pesan-maskot-tugas">Satu tugas kecil dulu, yuk!</p>
+                  </div>
+                  <div class="kartu-progres">
+                    <div class="judul-progres">
+                      <h3>Progres tugas</h3>
+                      <strong id="persen-tugas">0%</strong>
+                    </div>
+                    <div
+                      id="meter-tugas"
+                      class="meter-piksel"
+                      role="progressbar"
+                      aria-label="Progres tugas"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="0"
+                    >
+                      <span></span>
+                    </div>
+                    <p id="sisa-tugas">0 tugas tersisa</p>
+                  </div>
+                  <p class="catatan-sisi">
+                    <svg class="ikon" aria-hidden="true"><use href="#i-hati" /></svg> Kemajuan kecil tetap
+                    kemajuan.
+                  </p>
+                </aside>
+
+                <div class="isi-tugas">
+                  <header class="judul-halaman">
+                    <h2>Daftar tugas</h2>
+                    <p>Apa yang mau kamu kerjakan hari ini?</p>
+                  </header>
+                  <form method="post" id="form-tugas" class="form-tugas" novalidate>
+                    <p class="status-sunting" id="status-sunting-tugas" hidden>
+                      <svg class="ikon" aria-hidden="true"><use href="#i-pensil" /></svg> Sedang mengedit
+                      tugas
+                    </p>
+                    <div class="isian isian-lebar">
+                      <div class="label-sebar">
+                        <label for="judul-tugas">Judul tugas</label
+                        ><span id="hitung-judul" class="label-catatan" aria-hidden="true">0/60</span>
+                      </div>
+                      <input
+                        id="judul-tugas"
+                        name="judul"
+                        type="text"
+                        placeholder="Contoh: Baca materi kuliah"
+                        maxlength="60"
+                        autocomplete="off"
+                        aria-describedby="batas-judul"
+                        required
+                      />
+                      <span class="sr" id="batas-judul">Maksimal 60 karakter.</span>
+                    </div>
+                    <div class="baris-isian">
+                      <div class="isian">
+                        <label for="kategori-tugas">Kategori</label>
+                        <div class="pilihan">
+                          <select id="kategori-tugas" name="kategori">
+                            <option>Kuliah</option>
+                            <option>Organisasi</option>
+                            <option selected>Pribadi</option></select
+                          ><svg class="ikon" aria-hidden="true"><use href="#i-bawah" /></svg>
+                        </div>
+                      </div>
+                      <div class="isian">
+                        <label for="prioritas-tugas">Prioritas</label>
+                        <div class="pilihan">
+                          <select id="prioritas-tugas" name="prioritas">
+                            <option>Tinggi</option>
+                            <option selected>Sedang</option>
+                            <option>Rendah</option></select
+                          ><svg class="ikon" aria-hidden="true"><use href="#i-bawah" /></svg>
+                        </div>
+                      </div>
+                      <div class="isian isian-tenggat">
+                        <label for="tenggat-tugas"
+                          >Tenggat <span class="label-catatan">(opsional)</span></label
+                        >
+                        <div class="kotak-tanggal">
+                          <input
+                            id="tenggat-tugas"
+                            name="tenggat"
+                            type="date"
+                            lang="id-ID"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                          /><span class="isyarat-tanggal" aria-hidden="true">Pilih tanggal</span
+                          ><svg class="ikon ikon-tanggal" aria-hidden="true"><use href="#i-kalender" /></svg>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="pesan-gagal" id="galat-tugas" role="alert" hidden></p>
+                    <div class="aksi-form-tugas">
+                      <button class="tombol-piksel" type="button" id="batal-tugas" hidden>Batal</button>
+                      <button class="tombol-piksel tombol-utama" type="submit" id="kirim-tugas">
+                        <svg class="ikon" aria-hidden="true"><use href="#i-tambah" /></svg
+                        ><span>Tambah tugas</span>
+                      </button>
+                    </div>
+                  </form>
+
+                  <div class="judul-daftar">
+                    <h3>Tugasmu</h3>
+                    <button
+                      class="tombol-piksel tombol-hapus-selesai"
+                      id="hapus-selesai"
+                      type="button"
+                      disabled
+                    >
+                      <svg class="ikon" aria-hidden="true"><use href="#i-hapus" /></svg> Hapus yang selesai
+                    </button>
+                  </div>
+                  <div class="saring-tugas">
+                    <div class="input-berikon">
+                      <svg class="ikon ikon-input" aria-hidden="true"><use href="#i-cari" /></svg
+                      ><label class="sr" for="cari-tugas">Cari tugas</label
+                      ><input type="search" id="cari-tugas" placeholder="Cari tugas…" autocomplete="off" />
+                    </div>
+                    <div class="pilihan">
+                      <label class="sr" for="filter-tugas">Saring berdasarkan status</label
+                      ><select id="filter-tugas">
+                        <option value="semua">Semua</option>
+                        <option value="belum">Belum selesai</option>
+                        <option value="selesai">Selesai</option>
+                        <option value="terlewat">Terlewat</option></select
+                      ><svg class="ikon" aria-hidden="true"><use href="#i-bawah" /></svg>
+                    </div>
+                  </div>
+                  <p id="hasil-cari" class="sr" role="status"></p>
+                  <ul class="daftar-tugas" id="daftar-tugas" aria-label="Daftar tugasmu" hidden></ul>
+                  <div class="daftar-kosong" id="daftar-kosong">
+                    <span class="ikon-kosong"
+                      ><svg class="ikon" aria-hidden="true"><use href="#i-daftar" /></svg
+                    ></span>
+                    <p id="judul-kosong">Belum ada tugas.</p>
+                    <p id="teks-kosong">Tulis satu hal kecil untuk memulai.</p>
+                    <button class="tombol-tautan" id="reset-filter" type="button" hidden>
+                      Tampilkan semua tugas
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section
+                id="panel-dasbor"
+                class="panel-halaman"
+                role="tabpanel"
+                aria-labelledby="tab-dasbor"
+                tabindex="0"
+                hidden
+              >
+                <header class="judul-halaman">
+                  <h2>Dasbor</h2>
+                  <p>Lihat jejak langkah kecilmu.</p>
+                </header>
+                <div class="statistik" aria-label="Ringkasan tugas">
+                  <article class="kartu-stat stat-total">
+                    <svg class="ikon" aria-hidden="true"><use href="#i-daftar" /></svg>
+                    <h3>Total</h3>
+                    <p id="stat-total">0</p>
+                  </article>
+                  <article class="kartu-stat stat-selesai">
+                    <svg class="ikon" aria-hidden="true"><use href="#i-centang" /></svg>
+                    <h3>Selesai</h3>
+                    <p id="stat-selesai">0</p>
+                  </article>
+                  <article class="kartu-stat stat-belum">
+                    <svg class="ikon" aria-hidden="true"><use href="#i-waktu" /></svg>
+                    <h3>Belum</h3>
+                    <p id="stat-belum">0</p>
+                  </article>
+                  <article class="kartu-stat stat-terlewat">
+                    <svg class="ikon" aria-hidden="true"><use href="#i-seru" /></svg>
+                    <h3>Terlewat</h3>
+                    <p id="stat-terlewat">0</p>
+                  </article>
+                </div>
+                <div class="kartu-panel ringkas-progres">
+                  <div class="judul-progres">
+                    <h3>Progres keseluruhan</h3>
+                    <strong id="persen-dasbor">0%</strong>
+                  </div>
+                  <div
+                    id="meter-dasbor"
+                    class="meter-piksel"
+                    role="progressbar"
+                    aria-label="Progres keseluruhan"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                  >
+                    <span></span>
+                  </div>
+                  <p id="rincian-progres">0 dari 0 tugas selesai</p>
+                </div>
+                <div class="kotak-dasbor">
+                  <article class="kartu-panel panel-grafik">
+                    <h3>Aktivitas 7 hari terakhir</h3>
+                    <p>Tugas yang kamu selesaikan untuk pertama kali.</p>
+                    <ol
+                      id="grafik-mingguan"
+                      class="grafik-mingguan"
+                      aria-label="Jumlah tugas selesai per hari"
+                    ></ol>
+                  </article>
+                  <article class="kartu-panel panel-kategori">
+                    <h3>Tugas per kategori</h3>
+                    <p>Semua tugas yang ada saat ini.</p>
+                    <ul id="daftar-kategori" class="daftar-kategori"></ul>
+                  </article>
+                </div>
+              </section>
+
+              <section
+                id="panel-profil"
+                class="panel-halaman"
+                role="tabpanel"
+                aria-labelledby="tab-profil"
+                tabindex="0"
+                hidden
+              >
+                <header class="judul-halaman">
+                  <h2>Profil</h2>
+                  <p>Ruang kecil yang kamu buat sendiri.</p>
+                </header>
+                <div class="kotak-profil">
+                  <article class="kartu-panel kartu-identitas">
+                    <span class="avatar-profil" id="avatar-profil" data-avatar="awan" aria-hidden="true">
+                      <svg viewBox="0 0 18 16"><use href="#i-kucing-mini" /></svg>
+                      <img alt="" width="160" height="160" hidden />
+                    </span>
+                    <div>
+                      <h3 id="nama-profil"></h3>
+                      <p id="email-profil" hidden></p>
+                      <p class="tanggal-profil">
+                        <svg class="ikon" aria-hidden="true"><use href="#i-kalender" /></svg> Bergabung
+                        <time id="tanggal-profil"></time>
+                      </p>
+                      <button
+                        class="tombol-piksel tombol-ubah-profil"
+                        id="buka-profil"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="form-profil"
+                      >
+                        <svg class="ikon" aria-hidden="true"><use href="#i-pensil" /></svg> Ubah profil
+                      </button>
+                    </div>
+                  </article>
+                  <article class="kartu-panel kartu-level">
+                    <div class="ilustrasi-level" aria-hidden="true">
+                      <svg viewBox="0 0 76 54">
+                        <use href="#kucing-awan" />
+                        <use href="#wajah-senang" /></svg
+                      ><svg class="ikon" viewBox="0 0 16 16"><use href="#i-bintang" /></svg>
+                    </div>
+                    <div class="isi-level">
+                      <span id="nomor-level" class="nomor-level">Level 01</span>
+                      <h3 id="nama-level">Kucing Awan Bayi</h3>
+                      <div
+                        id="meter-level"
+                        class="meter-piksel"
+                        role="progressbar"
+                        aria-label="Progres menuju level berikutnya"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="0"
+                      >
+                        <span></span>
+                      </div>
+                      <p id="progres-level"></p>
+                    </div>
+                  </article>
+                </div>
+                <form
+                  class="kartu-panel sunting-profil"
+                  id="form-profil"
+                  method="post"
+                  aria-labelledby="judul-ubah-profil"
+                  novalidate
+                  hidden
+                >
+                  <header>
+                    <h3 id="judul-ubah-profil">Ubah profil</h3>
+                    <p>Ganti nama atau beri avatarmu suasana baru.</p>
+                  </header>
+                  <fieldset id="isian-profil" class="isian-profil">
+                    <legend class="sr">Pengaturan akun dan foto</legend>
+                    <div class="kolom-nama-profil">
+                      <div class="isian">
+                        <label for="nama-tampilan">Nama tampilan</label>
+                        <input
+                          id="nama-tampilan"
+                          name="nama"
+                          type="text"
+                          autocomplete="nickname"
+                          minlength="2"
+                          maxlength="64"
+                          required
+                        />
+                      </div>
+                      <div class="isian">
+                        <label for="identitas-baru">Email atau nama pengguna untuk masuk</label>
+                        <input
+                          id="identitas-baru"
+                          name="identitas"
+                          type="text"
+                          autocomplete="username"
+                          spellcheck="false"
+                          autocapitalize="none"
+                          maxlength="64"
+                          aria-describedby="bantuan-identitas"
+                          required
+                        />
+                        <p class="bantuan-profil" id="bantuan-identitas">
+                          Untuk menggantinya, masukkan kata sandi saat ini.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="isian" id="konfirmasi-identitas" hidden>
+                      <label for="sandi-profil">Kata sandi saat ini</label>
+                      <input
+                        id="sandi-profil"
+                        name="sandi"
+                        type="password"
+                        autocomplete="current-password"
+                        maxlength="128"
+                        placeholder="Tulis kata sandi saat ini"
+                      />
+                    </div>
+                    <div class="pengaturan-avatar">
+                      <fieldset class="pilihan-avatar">
+                        <legend>Pilih avatar kucing</legend>
+                        <div class="daftar-avatar">
+                          <label class="pilih-avatar" data-avatar="awan"
+                            ><input type="radio" name="avatar" value="awan" /><span
+                              ><svg viewBox="0 0 18 16" aria-hidden="true"><use href="#i-kucing-mini" /></svg>
+                              Awan</span
+                            ></label
+                          >
+                          <label class="pilih-avatar" data-avatar="persik"
+                            ><input type="radio" name="avatar" value="persik" /><span
+                              ><svg viewBox="0 0 18 16" aria-hidden="true"><use href="#i-kucing-mini" /></svg>
+                              Persik</span
+                            ></label
+                          >
+                          <label class="pilih-avatar" data-avatar="mint"
+                            ><input type="radio" name="avatar" value="mint" /><span
+                              ><svg viewBox="0 0 18 16" aria-hidden="true"><use href="#i-kucing-mini" /></svg>
+                              Mint</span
+                            ></label
+                          >
+                          <label class="pilih-avatar" data-avatar="lavender"
+                            ><input type="radio" name="avatar" value="lavender" /><span
+                              ><svg viewBox="0 0 18 16" aria-hidden="true"><use href="#i-kucing-mini" /></svg>
+                              Lavender</span
+                            ></label
+                          >
+                        </div>
+                      </fieldset>
+                      <div class="unggah-foto">
+                        <span
+                          class="avatar-profil"
+                          id="pratinjau-avatar"
+                          data-avatar="awan"
+                          aria-hidden="true"
+                        >
+                          <svg viewBox="0 0 18 16"><use href="#i-kucing-mini" /></svg
+                          ><img alt="" width="160" height="160" hidden />
+                        </span>
+                        <div>
+                          <label class="tombol-unggah">
+                            <input
+                              type="file"
+                              id="foto-baru"
+                              name="foto"
+                              accept="image/png,image/jpeg,image/webp"
+                              aria-describedby="bantuan-foto"
+                            />
+                            <span class="tombol-piksel"
+                              ><svg class="ikon" aria-hidden="true"><use href="#i-foto" /></svg> Unggah
+                              foto</span
+                            >
+                          </label>
+                          <p class="bantuan-profil" id="bantuan-foto">JPG, PNG, WebP · maks. 5 MB</p>
+                          <p id="status-foto" class="bantuan-profil" role="status"></p>
+                        </div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <p class="pesan-gagal" id="galat-profil" role="alert" hidden></p>
+                  <div class="aksi-sunting-profil">
+                    <button class="tombol-piksel" id="batal-profil" type="button">Batal</button>
+                    <button class="tombol-piksel tombol-utama" id="simpan-profil" type="submit">
+                      <svg class="ikon" aria-hidden="true"><use href="#i-simpan" /></svg> Simpan perubahan
+                    </button>
+                  </div>
+                </form>
+                <article class="kartu-panel kartu-tema">
+                  <h3>Tema warna</h3>
+                  <p>Pilih suasana yang paling nyaman untukmu.</p>
+                  <fieldset class="pilihan-tema">
+                    <legend class="sr">Tema warna</legend>
+                    <label class="pilih-tema tema-peach"
+                      ><input type="radio" name="tema" value="peach" checked /><span
+                        ><span class="contoh-warna" aria-hidden="true"><i></i><i></i><i></i></span
+                        ><span class="nama-tema">Peach</span></span
+                      ></label
+                    >
+                    <label class="pilih-tema tema-mint"
+                      ><input type="radio" name="tema" value="mint" /><span
+                        ><span class="contoh-warna" aria-hidden="true"><i></i><i></i><i></i></span
+                        ><span class="nama-tema">Mint</span></span
+                      ></label
+                    >
+                    <label class="pilih-tema tema-lavender"
+                      ><input type="radio" name="tema" value="lavender" /><span
+                        ><span class="contoh-warna" aria-hidden="true"><i></i><i></i><i></i></span
+                        ><span class="nama-tema">Lavender</span></span
+                      ></label
+                    >
+                    <label class="pilih-tema tema-malam"
+                      ><input type="radio" name="tema" value="malam" /><span
+                        ><span class="contoh-warna" aria-hidden="true"><i></i><i></i><i></i></span
+                        ><span class="nama-tema">Malam</span></span
+                      ></label
+                    >
+                  </fieldset>
+                </article>
+                <article class="kartu-panel kartu-suara" id="kartu-suara">
+                  <header>
+                    <h3>
+                      <svg class="ikon" aria-hidden="true"><use href="#i-suara" /></svg> Suara 8-bit
+                    </h3>
+                    <p>Bunyi kecil untuk tugas selesai, level naik, dan aksi lainnya.</p>
+                  </header>
+                  <div class="setelan-suara">
+                    <div class="isian-volume">
+                      <div class="label-sebar">
+                        <label for="volume-suara">Volume efek</label
+                        ><output id="angka-volume" for="volume-suara">55%</output>
+                      </div>
+                      <input
+                        id="volume-suara"
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="5"
+                        value="55"
+                        aria-describedby="status-suara"
+                      />
+                    </div>
+                    <button class="tombol-piksel" type="button" id="tes-suara">
+                      <svg class="ikon" aria-hidden="true"><use href="#i-suara" /></svg> Tes suara
+                    </button>
+                  </div>
+                  <p class="bantuan-profil" id="status-suara">
+                    Bisukan kapan saja lewat ikon speaker di pojok atas.
+                  </p>
+                </article>
+                <p class="catatan-level">
+                  <svg class="ikon" aria-hidden="true"><use href="#i-piala" /></svg> Level naik setiap 3 tugas
+                  yang pertama kali selesai. Level tidak turun saat tugas dibuka lagi atau dihapus.
+                </p>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="peluncur" id="peluncur" aria-labelledby="judul-peluncur" hidden>
+          <span class="ikon-merek" aria-hidden="true"
+            ><svg viewBox="0 0 20 16"><use href="#i-awan" /></svg
+          ></span>
+          <h2 id="judul-peluncur">Jendela ditutup</h2>
+          <p>Ruang Awan siap saat kamu kembali.</p>
+          <button class="tombol-piksel tombol-utama" type="button" id="buka-jendela">
+            Buka To-do List <svg class="ikon" aria-hidden="true"><use href="#i-panah" /></svg>
+          </button>
+        </section>
+      </main>
+
+      <footer class="kaki-desktop">
+        <p>
+          <svg class="ikon hati-kaki" aria-hidden="true"><use href="#i-hati" /></svg> Pelan-pelan, satu tugas
+          dulu.
+        </p>
+        <p>
+          <svg class="ikon" aria-hidden="true"><use href="#i-simpan" /></svg>
+          <span id="info-penyimpanan">Tersimpan di server</span>
+        </p>
+      </footer>
+    </div>
+
+    <div class="wilayah-notifikasi" role="status" aria-atomic="true">
+      <div class="notifikasi" id="notifikasi" hidden>
+        <svg class="ikon" aria-hidden="true"><use href="#i-bintang" /></svg>
+        <div>
+          <strong id="judul-notifikasi"></strong>
+          <p id="teks-notifikasi"></p>
+        </div>
+      </div>
+    </div>
+
+    <template id="templat-maskot">
+      <div class="bayang-maskot" aria-hidden="true"></div>
+      <svg class="sprite-maskot" viewBox="0 0 76 54" aria-hidden="true" shape-rendering="crispEdges">
+        <use href="#kucing-awan" />
+        <use class="wajah wajah-biasa" href="#wajah-biasa" />
+        <use class="wajah wajah-ngantuk" href="#wajah-ngantuk" />
+        <use class="wajah wajah-senang" href="#wajah-senang" />
+      </svg>
+      <svg class="tanda-tidur" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges">
+        <path
+          fill="currentColor"
+          d="M15 2h8v2h-2v2h-2v2h4v2h-8V8h2V6h2V4h-4zM5 12h7v2h-2v2H8v2h4v2H5v-2h1v-2h2v-2H5z"
+        />
+      </svg>
+    </template>
+
+    <template id="templat-tugas">
+      <li class="baris-tugas">
+        <label class="kotak-centang"
+          ><input type="checkbox" /><span aria-hidden="true"
+            ><svg class="ikon"><use href="#i-centang" /></svg></span
+        ></label>
+        <div class="rincian-tugas">
+          <p class="nama-tugas"></p>
+          <div class="meta-tugas">
+            <span class="kategori-tugas"></span><span class="prioritas-tugas"></span
+            ><span class="tenggat-tugas" hidden
+              ><svg class="ikon" aria-hidden="true"><use href="#i-kalender" /></svg><span></span
+            ></span>
+          </div>
+        </div>
+        <div class="aksi-baris-tugas">
+          <button class="tombol-edit" type="button">
+            <svg class="ikon" aria-hidden="true"><use href="#i-pensil" /></svg>
+          </button>
+          <button class="tombol-hapus" type="button">
+            <svg class="ikon" aria-hidden="true"><use href="#i-hapus" /></svg>
+          </button>
+        </div>
+      </li>
+    </template>
+    <noscript><p class="tanpa-js">Aktifkan JavaScript di browser untuk menggunakan To-do List.</p></noscript>
+  </body>
+</html>
