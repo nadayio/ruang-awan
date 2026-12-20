@@ -1,0 +1,39 @@
+# Tambahkan di samping Dockerfile, lalu buka Render → New → Blueprint.
+# Hanya satu layanan Free. PostgreSQL dibuat terpisah di Neon Free.
+services:
+  - type: web
+    name: ruang-awan-fullstack
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    # Cek web tanpa membangunkan database setiap beberapa detik.
+    healthCheckPath: /
+    envVars:
+      # Sisakan RAM untuk Tomcat, Hibernate, dan bagian JVM di luar heap.
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xms32m -Xmx176m -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+ExitOnOutOfMemoryError"
+      # Setelan hosting ini tidak memerlukan file Java/profil tambahan.
+      - key: SPRING_APPLICATION_JSON
+        value: >-
+          {
+            "server.forward-headers-strategy": "native",
+            "server.servlet.session.cookie.secure": true,
+            "server.tomcat.threads.max": 20,
+            "server.tomcat.threads.min-spare": 2,
+            "server.tomcat.max-connections": 200,
+            "spring.datasource.hikari.minimum-idle": 0,
+            "spring.datasource.hikari.idle-timeout": 60000,
+            "spring.datasource.hikari.keepalive-time": 0,
+            "spring.datasource.hikari.connection-timeout": 12000,
+            "spring.datasource.hikari.data-source-properties.sslmode": "verify-full",
+            "spring.datasource.hikari.data-source-properties.sslfactory": "org.postgresql.ssl.DefaultJavaSSLFactory",
+            "spring.flyway.connect-retries": 3
+          }
+      # Isi di dashboard Render, bukan di file ini atau di GitHub.
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
